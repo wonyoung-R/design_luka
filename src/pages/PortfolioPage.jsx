@@ -553,11 +553,14 @@ export default function PortfolioPage() {
                 }}
               />
               
-              {/* Full overlay on hover */}
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/70 transition-all duration-500" />
-              
-              {/* Hover content */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
+              {/* 모바일과 호버가 없는 터치 화면에서는 프로젝트명만 상시 표시 */}
+              <h3 className="absolute inset-x-0 top-0 md:[@media(hover:hover)]:hidden bg-gradient-to-b from-black/70 to-transparent px-4 pt-4 pb-16 text-base font-bold font-sans text-white break-keep break-words">
+                {project.title}
+              </h3>
+
+              {/* Desktop hover */}
+              <div className="absolute inset-0 hidden md:[@media(hover:hover)]:block bg-black/0 group-hover:bg-black/70 transition-all duration-500" />
+              <div className="absolute inset-0 hidden md:[@media(hover:hover)]:flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
                 <div className="text-center text-white px-3 py-2" style={{ minWidth: '120px', height: '60px', width: 'fit-content' }}>
                   <h3 className="text-sm font-bold mb-1 font-sans whitespace-nowrap">{project.title}</h3>
                   <p className="text-xs text-gray-200 mb-0.5 font-sans whitespace-nowrap">{project.type}</p>
